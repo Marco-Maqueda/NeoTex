@@ -1,0 +1,124 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: rgb(42,42,46);
+  --toolbar: #2c2c31;
+  --btn: #3a3a40;
+  --btn-hover: #4a4a51;
+  --text: #eaeaf0;
+  --shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Page */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden; /* toolbar + viewer handle scrolling */
+}
+
+/* Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--toolbar);
+  border-bottom: 1px solid #1e1e22;
+}
+
+.toolbar button, .toolbar select {
+  background: var(--btn);
+  color: var(--text);
+  border: 1px solid #26262b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.toolbar button:hover, .toolbar select:hover { background: var(--btn-hover); }
+.toolbar #scaleLabel { margin-left: 8px; opacity: 0.9; }
+
+/* Viewer */
+.viewer {
+  position: relative;
+  height: calc(100vh - 46px);
+  overflow: auto;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  
+  /* Better rendering on high-DPI displays */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto;
+}
+
+/* Document */
+.document {
+  background: #fff;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 25mm;
+  box-shadow: var(--shadow);
+  transform-origin: 0 0;
+  will-change: transform;
+  
+  /* High-DPI optimizations */
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Paragraph Container */
+.doc-paragraph { margin-bottom: 16px; }
+.doc-paragraph p {
+  font-size: 12pt;
+  line-height: 1.6;
+  color: #333;
+  text-align: justify;
+}
+
+/* Windows 4K display scaling fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 1.5) and (-webkit-max-device-pixel-ratio: 1.9) {
+  .document {
+    transform-style: flat;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: subpixel-antialiased;
+    font-smooth: always;
+  }
+  
+  .viewer {
+    transform: translateZ(0);
+  }
+  
+  .scroller {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Firefox-specific Windows scaling fixes */
+@-moz-document url-prefix() {
+  @media screen and (min-resolution: 1.5dppx) and (max-resolution: 1.9dppx) {
+    .document {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: crisp-edges;
+    }
+  }
+}
+
+/* General high-DPI fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 1.25),
+       screen and (min-resolution: 120dpi) {
+  .document {
+    transform-origin: 0 0;
+    image-rendering: auto;
+  }
+}

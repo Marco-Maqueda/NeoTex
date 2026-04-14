@@ -1,0 +1,11 @@
+/* Paragraph Container */
+.paragraph-container {
+    margin-bottom: 16px;
+}
+
+.paragraph-container p {
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #333;
+    text-align: justify;
+}

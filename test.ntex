@@ -1,0 +1,17 @@
+=== PREAMBLE ===
+Document Class: Article
+Type: Dynamic
+Version: 1.1
+
+=== DOCUMENT ===
+::Cover::
+    Title = This is my amazing new doc!
+
+
+
+
+Section: This the title of my amazing section.
+    This is an amazing Subsection
+
+List: [Ordered]
+
